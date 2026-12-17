@@ -54,7 +54,8 @@ public final class SignalRecorder {
 	private static final int SCAN_EVERY_TICKS = 20;
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-	private static boolean enabled = true;
+	/** Off by default for players. Turn on with /fiestatimer recorder on when testing. */
+	private static boolean enabled = false;
 	private static long captureUntil = 0;
 	private static int tickCounter = 0;
 	private static final Set<String> lastLines = new HashSet<>();
@@ -295,7 +296,7 @@ public final class SignalRecorder {
 		Properties props = new Properties();
 		try (var reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 			props.load(reader);
-			enabled = Boolean.parseBoolean(props.getProperty("enabled", "true"));
+			enabled = Boolean.parseBoolean(props.getProperty("enabled", "false"));
 		} catch (IOException e) {
 			FiestaFlaskTimerClient.LOGGER.warn("Could not read recorder settings", e);
 		}

@@ -97,7 +97,7 @@ Commands (these run only in your game and are never sent to Hypixel):
 ## Recorder mode (for testing)
 
 This version records how Hypixel shows the Fiesta Flask, so the timer can be built around the real messages.
-It is **on** by default and only works while you are on Hypixel.
+It is **off** by default. Turn it on with `/fiestatimer recorder on`. It only works while you are on Hypixel.
 
 It saves a line to `.minecraft/config/fiestaflasktimer/recordings/<date>.log` when:
 - any chat, tab list or sidebar line mentions Fiesta, Flask or Active Effects
@@ -105,14 +105,19 @@ It saves a line to `.minecraft/config/fiestaflasktimer/recordings/<date>.log` wh
 - you open `/effects` yourself and it contains the Fiesta Flask
 
 What to do:
-1. Drink a Fiesta Flask (ideally during a Mining Fiesta), and look at the tab list (hold Tab) for a few seconds.
-2. Type `/effects` and look at the Fiesta Flask entry.
-3. If you can, check again later, including once when no Mining Fiesta is running.
-4. Send the log file from the recordings folder.
+1. Type `/fiestatimer recorder on`.
+2. Drink a Fiesta Flask (ideally during a Mining Fiesta), and look at the tab list (hold Tab) for a few seconds.
+3. Type `/effects` and look at the Fiesta Flask entry.
+4. If you can, check again later, including once when no Mining Fiesta is running.
+5. Send the log file from the recordings folder.
 
 Recorder commands:
 - `/fiestatimer recorder` shows whether it's on and where files go
 - `/fiestatimer recorder off` turns it off, `/fiestatimer recorder on` turns it back on
+
+## Testing a new version
+
+See [docs/TESTING.md](docs/TESTING.md) for the in-game checklist.
 
 ## Building it yourself
 
