@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "fiestaflasktimer",
+	"version": "${version}",
+	"name": "Fiesta Flask Timer",
+	"description": "Shows a countdown for the Fiesta Flask in Hypixel SkyBlock and alerts you when it runs out. Client-side only.",
+	"authors": [
+		"Tim"
+	],
+	"contact": {
+		"sources": "https://github.com/timmus-cloud/fiesta-flask-timer"
+	},
+	"license": "MIT",
+	"icon": "assets/fiestaflasktimer/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.timmuscloud.fiestaflasktimer.FiestaFlaskTimerClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
