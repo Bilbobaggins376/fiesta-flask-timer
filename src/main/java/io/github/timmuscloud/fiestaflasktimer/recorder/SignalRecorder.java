@@ -258,6 +258,11 @@ public final class SignalRecorder {
 		}
 	}
 
+	/** The menu that is open right now, or null. */
+	public static Screen openScreen() {
+		return openScreen;
+	}
+
 	public static Path configFolder() {
 		return Minecraft.getInstance().gameDirectory.toPath().resolve("config").resolve(FiestaFlaskTimerClient.MOD_ID);
 	}

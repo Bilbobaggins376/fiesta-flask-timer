@@ -1,11 +1,22 @@
 package io.github.timmuscloud.fiestaflasktimer;
 
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
+import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
+import io.github.timmuscloud.fiestaflasktimer.timer.TimerHud;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.inventory.Slot;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Locale;
 
 /**
  * Client entrypoint for Fiesta Flask Timer.
@@ -18,10 +29,51 @@ public class FiestaFlaskTimerClient implements ClientModInitializer {
 	public static final String MOD_ID = "fiestaflasktimer";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	private static int ticks = 0;
+
 	@Override
 	public void onInitializeClient() {
 		SignalRecorder.register();
+		FlaskTimer.load();
+		TimerHud.register();
+
+		ClientReceiveMessageEvents.GAME.register((message, actionBar) -> {
+			if (!actionBar) {
+				FlaskTimer.onChat(Hypixel.plain(message));
+			}
+		});
+		ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, time) -> FlaskTimer.onChat(Hypixel.plain(message)));
+
+		UseItemCallback.EVENT.register((player, level, hand) -> {
+			if (level.isClientSide()) {
+				FlaskTimer.onItemUsed(player.getItemInHand(hand));
+			}
+			return InteractionResult.PASS;
+		});
+
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			FlaskTimer.tick();
+			if (++ticks % 10 == 0) {
+				readEffectsMenu(SignalRecorder.openScreen());
+			}
+		});
+
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> FiestaTimerCommand.register(dispatcher));
 		LOGGER.info("Fiesta Flask Timer loaded");
+	}
+
+	/** If you have /effects open, read the Fiesta Flask's exact time left from it. */
+	private static void readEffectsMenu(Screen screen) {
+		if (!(screen instanceof AbstractContainerScreen<?> container) || !Hypixel.isOnHypixel()) {
+			return;
+		}
+		if (!Hypixel.plain(screen.getTitle()).toLowerCase(Locale.ROOT).contains("active effects")) {
+			return;
+		}
+		for (Slot slot : container.getMenu().slots) {
+			if (!slot.getItem().isEmpty()) {
+				FlaskTimer.onEffectsMenuItem(slot.getItem());
+			}
+		}
 	}
 }

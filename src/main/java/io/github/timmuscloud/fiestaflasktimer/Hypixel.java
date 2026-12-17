@@ -7,6 +7,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.scores.DisplaySlot;
+import net.minecraft.world.scores.Objective;
 
 import java.util.Locale;
 
@@ -25,6 +27,16 @@ public final class Hypixel {
 		}
 		String ip = server.ip.toLowerCase(Locale.ROOT);
 		return ip.contains("hypixel.net") || ip.contains("hypixel.io");
+	}
+
+	/** True when on Hypixel and the sidebar title says SKYBLOCK (shown on every SkyBlock island). */
+	public static boolean isInSkyBlock() {
+		Minecraft client = Minecraft.getInstance();
+		if (client.level == null || !isOnHypixel()) {
+			return false;
+		}
+		Objective sidebar = client.level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
+		return sidebar != null && plain(sidebar.getDisplayName()).toUpperCase(Locale.ROOT).contains("SKYBLOCK");
 	}
 
 	/** Plain text of a component with all colour codes removed. */

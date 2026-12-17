@@ -2,7 +2,7 @@
 
 A small Fabric mod for **Hypixel SkyBlock** that shows a countdown for the **Fiesta Flask** on your screen, starts by itself when you drink one, and pops up an alert when it runs out.
 
-> Status: early. The mod has a **recorder mode** that saves what Hypixel shows about the Fiesta Flask, but it doesn't show a timer yet.
+> Status: early test version. The timer works from the tab list and /effects. The pop-up alert and settings come next.
 
 - Minecraft **26.4** with Fabric
 - Client side only: it never sends anything to the server and never clicks, types or drinks for you
@@ -59,6 +59,22 @@ Delete the old `fiesta-flask-timer-....jar` from your mods folder and put in the
 - **The mod doesn't show up:** make sure you started the **fabric-loader-26.4** profile, not the normal one, and that both jars are in `mods` (not inside a subfolder).
 - **"Incompatible mods" screen:** you're on a different Minecraft version. This mod is for 26.4.
 
+## How the timer works
+
+- **Starts by itself** when you drink a Fiesta Flask, or as soon as the flask shows up in your tab list or `/effects`.
+- **Shows a box** in the top left: `Fiesta Flask 42:17`. The time turns red under 5 minutes.
+- **Pauses by itself.** Hypixel only counts the flask down during a Mining Fiesta. When the tab list time stops moving, the box says `(paused)`, and it carries on when the tab list moves again.
+- **Stays correct.** It keeps its seconds inside what the tab list shows (for example `59m` means 59:00 to 59:59). Opening `/effects` sets the exact time.
+- **Remembers** the time left when you log out, and only counts while you are in SkyBlock.
+- When it hits zero you get a chat message (a bigger pop-up is coming).
+
+For the tab list part to work, Hypixel's **Active Effects** must be visible in your tab list footer (it is by default).
+
+Commands (these run only in your game and are never sent to Hypixel):
+- `/fiestatimer` shows the time left
+- `/fiestatimer start` starts a 60 minute timer by hand
+- `/fiestatimer stop` stops it
+
 ## Recorder mode (for testing)
 
 This version records how Hypixel shows the Fiesta Flask, so the timer can be built around the real messages.
@@ -75,7 +91,7 @@ What to do:
 3. If you can, check again later, including once when no Mining Fiesta is running.
 4. Send the log file from the recordings folder.
 
-Commands (these run only in your game and are never sent to Hypixel):
+Recorder commands:
 - `/fiestatimer recorder` shows whether it's on and where files go
 - `/fiestatimer recorder off` turns it off, `/fiestatimer recorder on` turns it back on
 

@@ -2,6 +2,8 @@ package io.github.timmuscloud.fiestaflasktimer;
 
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
+import io.github.timmuscloud.fiestaflasktimer.timer.Durations;
+import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -15,6 +17,24 @@ public final class FiestaTimerCommand {
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
 		dispatcher.register(literal("fiestatimer")
+				.executes(ctx -> {
+					if (FlaskTimer.isActive()) {
+						reply(ctx.getSource(), "Fiesta Flask: " + Durations.format(FlaskTimer.remainingMs()) + " left"
+								+ (FlaskTimer.isPaused() ? " (paused, no Mining Fiesta)" : "") + ".");
+					} else {
+						reply(ctx.getSource(), "No Fiesta Flask timer running. Commands: start, stop, recorder.");
+					}
+					return 1;
+				})
+				.then(literal("start").executes(ctx -> {
+					FlaskTimer.start(FlaskTimer.FULL_DURATION_MS, "/fiestatimer start");
+					return 1;
+				}))
+				.then(literal("stop").executes(ctx -> {
+					FlaskTimer.stop();
+					reply(ctx.getSource(), "Timer stopped.");
+					return 1;
+				}))
 				.then(literal("recorder")
 						.then(literal("on").executes(ctx -> {
 							SignalRecorder.setEnabled(true);
