@@ -1,6 +1,7 @@
 package io.github.timmuscloud.fiestaflasktimer;
 
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
+import io.github.timmuscloud.fiestaflasktimer.timer.Alerts;
 import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
 import io.github.timmuscloud.fiestaflasktimer.timer.TimerHud;
 import net.fabricmc.api.ClientModInitializer;
@@ -33,9 +34,11 @@ public class FiestaFlaskTimerClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		Settings.load();
 		SignalRecorder.register();
 		FlaskTimer.load();
 		TimerHud.register();
+		Alerts.register();
 
 		ClientReceiveMessageEvents.GAME.register((message, actionBar) -> {
 			if (!actionBar) {

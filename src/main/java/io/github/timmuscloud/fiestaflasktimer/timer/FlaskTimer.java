@@ -2,6 +2,7 @@ package io.github.timmuscloud.fiestaflasktimer.timer;
 
 import io.github.timmuscloud.fiestaflasktimer.FiestaFlaskTimerClient;
 import io.github.timmuscloud.fiestaflasktimer.Hypixel;
+import io.github.timmuscloud.fiestaflasktimer.Settings;
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
 import io.github.timmuscloud.fiestaflasktimer.recorder.TabListFooter;
 import net.minecraft.ChatFormatting;
@@ -56,6 +57,8 @@ public final class FlaskTimer {
 	private static long tabGranularityMs = 60_000;
 	private static long tabChangedAt = 0;
 	private static boolean wasInSkyBlock = false;
+	/** Whether the "few minutes left" warning was already shown for this flask. */
+	private static boolean warned = false;
 
 	private FlaskTimer() {
 	}
@@ -96,10 +99,16 @@ public final class FlaskTimer {
 		readTabList(now);
 
 		if (active && !paused) {
+			long before = remainingMs;
 			remainingMs -= elapsed;
 			if (remainingMs <= 0) {
-				finish("Your Fiesta Flask has run out.");
+				finish();
 				return;
+			}
+			long threshold = Settings.warningMinutes * 60_000L;
+			if (Settings.warningEnabled && !warned && before > threshold && remainingMs <= threshold) {
+				warned = true;
+				Alerts.showWarning(Settings.warningMinutes);
 			}
 		}
 
@@ -124,7 +133,7 @@ public final class FlaskTimer {
 			return;
 		}
 		if (active && CHAT_END.matcher(text).find()) {
-			finish("Your Fiesta Flask has run out.");
+			finish();
 		} else if (!active && CHAT_START.matcher(text).find()) {
 			start(FULL_DURATION_MS, "chat");
 		}
@@ -213,6 +222,7 @@ public final class FlaskTimer {
 		paused = false;
 		remainingMs = durationMs;
 		tabValueMs = -1;
+		warned = false;
 		save();
 		say("Fiesta Flask timer started (" + Durations.format(durationMs) + ", from " + reason + ").");
 		FiestaFlaskTimerClient.LOGGER.info("Fiesta Flask timer started: {} ms from {}", durationMs, reason);
@@ -231,17 +241,16 @@ public final class FlaskTimer {
 		save();
 	}
 
-	private static void finish(String message) {
+	private static void finish() {
 		stop();
-		// Task 11 turns this into a big on-screen alert with a sound.
-		say(message);
+		Alerts.showEnd();
 	}
 
 	private static void say(String text) {
 		Minecraft client = Minecraft.getInstance();
 		if (client.player != null) {
 			// Shown only in your own chat. Nothing is sent to the server.
-			client.player.sendSystemMessage(Component.literal("[Fiesta Timer] ").withStyle(ChatFormatting.GOLD)
+			client.player.sendSystemMessage(Component.literal(Hypixel.OWN_PREFIX + " ").withStyle(ChatFormatting.GOLD)
 					.append(Component.literal(text).withStyle(ChatFormatting.YELLOW)));
 		}
 	}

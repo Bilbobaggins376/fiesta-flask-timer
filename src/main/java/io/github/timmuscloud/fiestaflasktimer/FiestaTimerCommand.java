@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
 import io.github.timmuscloud.fiestaflasktimer.recorder.TabListFooter;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import io.github.timmuscloud.fiestaflasktimer.timer.Alerts;
 import io.github.timmuscloud.fiestaflasktimer.timer.Durations;
 import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -28,6 +29,10 @@ public final class FiestaTimerCommand {
 					.then(literal("end").executes(ctx -> {
 						FlaskTimer.debugSetRemaining(5_000);
 						return 1;
+					}))
+					.then(literal("nearwarning").executes(ctx -> {
+						FlaskTimer.debugSetRemaining(Settings.warningMinutes * 60_000L + 3_000);
+						return 1;
 					})));
 		}
 		dispatcher.register(root
@@ -36,7 +41,7 @@ public final class FiestaTimerCommand {
 						reply(ctx.getSource(), "Fiesta Flask: " + Durations.format(FlaskTimer.remainingMs()) + " left"
 								+ (FlaskTimer.isPaused() ? " (paused, no Mining Fiesta)" : "") + ".");
 					} else {
-						reply(ctx.getSource(), "No Fiesta Flask timer running. Commands: start, stop, recorder.");
+						reply(ctx.getSource(), "No Fiesta Flask timer running. Commands: start, stop, test, warning, sound, recorder.");
 					}
 					return 1;
 				})
@@ -44,6 +49,41 @@ public final class FiestaTimerCommand {
 					FlaskTimer.start(FlaskTimer.FULL_DURATION_MS, "/fiestatimer start");
 					return 1;
 				}))
+				.then(literal("test")
+						.then(literal("end").executes(ctx -> {
+							Alerts.showEnd();
+							return 1;
+						}))
+						.then(literal("warning").executes(ctx -> {
+							Alerts.showWarning(Settings.warningMinutes);
+							return 1;
+						})))
+				.then(literal("warning")
+						.then(literal("on").executes(ctx -> {
+							Settings.warningEnabled = true;
+							Settings.save();
+							reply(ctx.getSource(), "You'll get a warning " + Settings.warningMinutes + " minutes before the flask runs out.");
+							return 1;
+						}))
+						.then(literal("off").executes(ctx -> {
+							Settings.warningEnabled = false;
+							Settings.save();
+							reply(ctx.getSource(), "Warning turned off.");
+							return 1;
+						})))
+				.then(literal("sound")
+						.then(literal("on").executes(ctx -> {
+							Settings.soundEnabled = true;
+							Settings.save();
+							reply(ctx.getSource(), "Alert sounds on.");
+							return 1;
+						}))
+						.then(literal("off").executes(ctx -> {
+							Settings.soundEnabled = false;
+							Settings.save();
+							reply(ctx.getSource(), "Alert sounds off.");
+							return 1;
+						})))
 				.then(literal("stop").executes(ctx -> {
 					FlaskTimer.stop();
 					reply(ctx.getSource(), "Timer stopped.");
@@ -73,7 +113,7 @@ public final class FiestaTimerCommand {
 	}
 
 	private static void reply(FabricClientCommandSource source, String text) {
-		source.sendFeedback(Component.literal("[Fiesta Timer] ").withStyle(ChatFormatting.GOLD)
+		source.sendFeedback(Component.literal(Hypixel.OWN_PREFIX + " ").withStyle(ChatFormatting.GOLD)
 				.append(Component.literal(text).withStyle(ChatFormatting.YELLOW)));
 	}
 }

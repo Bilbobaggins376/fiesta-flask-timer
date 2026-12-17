@@ -2,7 +2,7 @@
 
 A small Fabric mod for **Hypixel SkyBlock** that shows a countdown for the **Fiesta Flask** on your screen, starts by itself when you drink one, and pops up an alert when it runs out.
 
-> Status: early test version. The timer works from the tab list and /effects. The pop-up alert and settings come next.
+> Status: test version. Timer, pause, 5 minute warning and end pop-up all work. A settings screen comes next.
 
 - Minecraft **26.4** with Fabric
 - Client side only: it never sends anything to the server and never clicks, types or drinks for you
@@ -66,7 +66,8 @@ Delete the old `fiesta-flask-timer-....jar` from your mods folder and put in the
 - **Pauses by itself.** Hypixel only counts the flask down during a Mining Fiesta. When the tab list time stops moving, the box says `(paused)`, and it carries on when the tab list moves again.
 - **Stays correct.** It keeps its seconds inside what the tab list shows (for example `59m` means 59:00 to 59:59). Opening `/effects` sets the exact time.
 - **Remembers** the time left when you log out, and only counts while you are in SkyBlock.
-- When it hits zero you get a chat message (a bigger pop-up is coming).
+- **5 minutes before the end** you get a warning title, a ping and a chat line.
+- **When it runs out** a big **Fiesta Flask over!** title pops up in the middle of the screen with a sound and a chat line.
 
 For the tab list part to work, Hypixel's **Active Effects** must be visible in your tab list footer (it is by default).
 
@@ -74,6 +75,9 @@ Commands (these run only in your game and are never sent to Hypixel):
 - `/fiestatimer` shows the time left
 - `/fiestatimer start` starts a 60 minute timer by hand
 - `/fiestatimer stop` stops it
+- `/fiestatimer test end` and `/fiestatimer test warning` show the pop-ups so you can see and hear them
+- `/fiestatimer warning on|off` turns the 5 minute warning on or off
+- `/fiestatimer sound on|off` turns the alert sounds on or off
 
 ## Recorder mode (for testing)
 
