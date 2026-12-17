@@ -102,7 +102,7 @@ public final class SignalRecorder {
 			return;
 		}
 		String text = Hypixel.plain(message);
-		if (text.isBlank()) {
+		if (text.isBlank() || Hypixel.isOwnMessage(text)) {
 			return;
 		}
 		boolean inWindow = System.currentTimeMillis() < captureUntil;

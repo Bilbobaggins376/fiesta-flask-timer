@@ -2,6 +2,8 @@ package io.github.timmuscloud.fiestaflasktimer;
 
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
+import io.github.timmuscloud.fiestaflasktimer.recorder.TabListFooter;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.timmuscloud.fiestaflasktimer.timer.Durations;
 import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -16,7 +18,19 @@ public final class FiestaTimerCommand {
 	}
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-		dispatcher.register(literal("fiestatimer")
+		LiteralArgumentBuilder<FabricClientCommandSource> root = literal("fiestatimer");
+		if (Hypixel.TEST_MODE) {
+			// Developer test commands, only in ./gradlew runClient. They fake what Hypixel's tab list would show.
+			root.then(literal("debug")
+					.then(literal("tab30").executes(ctx -> fakeFooter("Fiesta Flask I: 30m")))
+					.then(literal("tab29").executes(ctx -> fakeFooter("Fiesta Flask I: 29m")))
+					.then(literal("tabclear").executes(ctx -> fakeFooter("")))
+					.then(literal("end").executes(ctx -> {
+						FlaskTimer.debugSetRemaining(5_000);
+						return 1;
+					})));
+		}
+		dispatcher.register(root
 				.executes(ctx -> {
 					if (FlaskTimer.isActive()) {
 						reply(ctx.getSource(), "Fiesta Flask: " + Durations.format(FlaskTimer.remainingMs()) + " left"
@@ -51,6 +65,11 @@ public final class FiestaTimerCommand {
 									+ ". Files go to " + SignalRecorder.recordingsFolder());
 							return 1;
 						})));
+	}
+
+	private static int fakeFooter(String line) {
+		TabListFooter.set(Component.literal(line.isEmpty() ? "" : "Active Effects\n " + line + "\nYou have 1 non-god effects."));
+		return 1;
 	}
 
 	private static void reply(FabricClientCommandSource source, String text) {

@@ -11,6 +11,15 @@ version = "${project.version}+mc${project.minecraft_version}"
 repositories {
 }
 
+loom {
+	runs {
+		client {
+			// Treat any world as Hypixel SkyBlock so the timer can be tested offline.
+			vmArg "-Dfiestaflasktimer.testMode=true"
+		}
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

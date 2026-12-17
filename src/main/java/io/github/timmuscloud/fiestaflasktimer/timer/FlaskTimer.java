@@ -120,7 +120,7 @@ public final class FlaskTimer {
 
 	/** A chat message arrived from the server. */
 	public static void onChat(String text) {
-		if (!Hypixel.isOnHypixel()) {
+		if (!Hypixel.isOnHypixel() || Hypixel.isOwnMessage(text)) {
 			return;
 		}
 		if (active && CHAT_END.matcher(text).find()) {
@@ -216,6 +216,11 @@ public final class FlaskTimer {
 		save();
 		say("Fiesta Flask timer started (" + Durations.format(durationMs) + ", from " + reason + ").");
 		FiestaFlaskTimerClient.LOGGER.info("Fiesta Flask timer started: {} ms from {}", durationMs, reason);
+	}
+
+	/** Developer test only: pretend a flask has this long left. */
+	public static void debugSetRemaining(long ms) {
+		remainingMs = ms;
 	}
 
 	public static void stop() {

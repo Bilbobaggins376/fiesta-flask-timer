@@ -16,11 +16,20 @@ import java.util.Locale;
 public final class Hypixel {
 	public static final String FIESTA_FLASK_ID = "FIESTA_FLASK";
 
+	/**
+	 * Developer test mode: start the game with -Dfiestaflasktimer.testMode=true to treat any world
+	 * as Hypixel SkyBlock. Only the developer run (./gradlew runClient) sets this.
+	 */
+	public static final boolean TEST_MODE = Boolean.getBoolean("fiestaflasktimer.testMode");
+
 	private Hypixel() {
 	}
 
 	/** True when connected to a Hypixel server (any lobby). */
 	public static boolean isOnHypixel() {
+		if (TEST_MODE) {
+			return Minecraft.getInstance().level != null;
+		}
 		ServerData server = Minecraft.getInstance().getCurrentServer();
 		if (server == null || server.ip == null) {
 			return false;
@@ -35,8 +44,19 @@ public final class Hypixel {
 		if (client.level == null || !isOnHypixel()) {
 			return false;
 		}
+		if (TEST_MODE) {
+			return true;
+		}
 		Objective sidebar = client.level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
 		return sidebar != null && plain(sidebar.getDisplayName()).toUpperCase(Locale.ROOT).contains("SKYBLOCK");
+	}
+
+	/** Prefix of the mod's own chat lines, so it never reacts to itself. */
+	public static final String OWN_PREFIX = "[Fiesta Timer]";
+
+	/** True for a chat line this mod wrote itself. */
+	public static boolean isOwnMessage(String text) {
+		return text.startsWith(OWN_PREFIX);
 	}
 
 	/** Plain text of a component with all colour codes removed. */
