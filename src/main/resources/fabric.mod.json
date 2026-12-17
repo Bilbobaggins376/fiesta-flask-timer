@@ -23,5 +23,8 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
-	}
+	},
+	"mixins": [
+		"fiestaflasktimer.mixins.json"
+	]
 }

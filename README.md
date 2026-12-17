@@ -2,7 +2,7 @@
 
 A small Fabric mod for **Hypixel SkyBlock** that shows a countdown for the **Fiesta Flask** on your screen, starts by itself when you drink one, and pops up an alert when it runs out.
 
-> Status: early setup. The mod loads but doesn't show a timer yet.
+> Status: early. The mod has a **recorder mode** that saves what Hypixel shows about the Fiesta Flask, but it doesn't show a timer yet.
 
 - Minecraft **26.4** with Fabric
 - Client side only: it never sends anything to the server and never clicks, types or drinks for you
@@ -58,6 +58,26 @@ Delete the old `fiesta-flask-timer-....jar` from your mods folder and put in the
 - **Game crashes on start saying Fabric API is missing:** step 2 was skipped, or the Fabric API file is for another Minecraft version.
 - **The mod doesn't show up:** make sure you started the **fabric-loader-26.4** profile, not the normal one, and that both jars are in `mods` (not inside a subfolder).
 - **"Incompatible mods" screen:** you're on a different Minecraft version. This mod is for 26.4.
+
+## Recorder mode (for testing)
+
+This version records how Hypixel shows the Fiesta Flask, so the timer can be built around the real messages.
+It is **on** by default and only works while you are on Hypixel.
+
+It saves a line to `.minecraft/config/fiestaflasktimer/recordings/<date>.log` when:
+- any chat, tab list or sidebar line mentions Fiesta, Flask or Active Effects
+- you use a Fiesta Flask (then it also saves every server message for the next 15 seconds, which may include other players' chat)
+- you open `/effects` yourself and it contains the Fiesta Flask
+
+What to do:
+1. Drink a Fiesta Flask (ideally during a Mining Fiesta), and look at the tab list (hold Tab) for a few seconds.
+2. Type `/effects` and look at the Fiesta Flask entry.
+3. If you can, check again later, including once when no Mining Fiesta is running.
+4. Send the log file from the recordings folder.
+
+Commands (these run only in your game and are never sent to Hypixel):
+- `/fiestatimer recorder` shows whether it's on and where files go
+- `/fiestatimer recorder off` turns it off, `/fiestatimer recorder on` turns it back on
 
 ## Building it yourself
 

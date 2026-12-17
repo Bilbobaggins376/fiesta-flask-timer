@@ -1,6 +1,8 @@
 package io.github.timmuscloud.fiestaflasktimer;
 
+import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,6 +20,8 @@ public class FiestaFlaskTimerClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		SignalRecorder.register();
+		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> FiestaTimerCommand.register(dispatcher));
 		LOGGER.info("Fiesta Flask Timer loaded");
 	}
 }
