@@ -4,6 +4,8 @@ import com.mojang.brigadier.CommandDispatcher;
 import io.github.timmuscloud.fiestaflasktimer.recorder.SignalRecorder;
 import io.github.timmuscloud.fiestaflasktimer.recorder.TabListFooter;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import io.github.timmuscloud.fiestaflasktimer.screen.MoveHudScreen;
+import io.github.timmuscloud.fiestaflasktimer.screen.SettingsScreen;
 import io.github.timmuscloud.fiestaflasktimer.timer.Alerts;
 import io.github.timmuscloud.fiestaflasktimer.timer.Durations;
 import io.github.timmuscloud.fiestaflasktimer.timer.FlaskTimer;
@@ -41,12 +43,39 @@ public final class FiestaTimerCommand {
 						reply(ctx.getSource(), "Fiesta Flask: " + Durations.format(FlaskTimer.remainingMs()) + " left"
 								+ (FlaskTimer.isPaused() ? " (paused, no Mining Fiesta)" : "") + ".");
 					} else {
-						reply(ctx.getSource(), "No Fiesta Flask timer running. Commands: start, stop, test, warning, sound, recorder.");
+						reply(ctx.getSource(), "No Fiesta Flask timer running. Commands: settings, move, show, hide, reset, start, stop, test, warning, sound, recorder.");
 					}
 					return 1;
 				})
 				.then(literal("start").executes(ctx -> {
 					FlaskTimer.start(FlaskTimer.FULL_DURATION_MS, "/fiestatimer start");
+					return 1;
+				}))
+				.then(literal("settings").executes(ctx -> {
+					FiestaFlaskTimerClient.openNextTick(new SettingsScreen(null));
+					return 1;
+				}))
+				.then(literal("move").executes(ctx -> {
+					FiestaFlaskTimerClient.openNextTick(new MoveHudScreen(null));
+					return 1;
+				}))
+				.then(literal("show").executes(ctx -> {
+					Settings.hudVisible = true;
+					Settings.save();
+					reply(ctx.getSource(), "Timer box shown.");
+					return 1;
+				}))
+				.then(literal("hide").executes(ctx -> {
+					Settings.hudVisible = false;
+					Settings.save();
+					reply(ctx.getSource(), "Timer box hidden. The pop-ups still work. /fiestatimer show brings it back.");
+					return 1;
+				}))
+				.then(literal("reset").executes(ctx -> {
+					Settings.hudX = 4;
+					Settings.hudY = 4;
+					Settings.save();
+					reply(ctx.getSource(), "Timer box moved back to the top left.");
 					return 1;
 				}))
 				.then(literal("test")

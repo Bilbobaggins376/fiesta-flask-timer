@@ -9,6 +9,11 @@ base {
 version = "${project.version}+mc${project.minecraft_version}"
 
 repositories {
+	// Mod Menu, only needed to compile the optional settings button.
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
 }
 
 loom {
@@ -24,6 +29,11 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Optional: Mod Menu adds a settings button. Not bundled, players don't need it.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	// So the test game (./gradlew runClient) has Mod Menu to try the button.
+	runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

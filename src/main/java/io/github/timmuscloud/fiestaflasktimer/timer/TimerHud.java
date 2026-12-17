@@ -2,6 +2,8 @@ package io.github.timmuscloud.fiestaflasktimer.timer;
 
 import io.github.timmuscloud.fiestaflasktimer.FiestaFlaskTimerClient;
 import io.github.timmuscloud.fiestaflasktimer.Hypixel;
+import io.github.timmuscloud.fiestaflasktimer.Settings;
+import io.github.timmuscloud.fiestaflasktimer.screen.MoveHudScreen;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
@@ -11,16 +13,11 @@ import net.minecraft.resources.Identifier;
 
 /** The on-screen timer box (task 9). Shows only while a flask is active and you are in SkyBlock. */
 public final class TimerHud {
-	private static final int GOLD = 0xFFFFAA00;
 	private static final int WHITE = 0xFFFFFFFF;
 	private static final int GREY = 0xFFAAAAAA;
 	private static final int RED = 0xFFFF5555;
 	private static final int BACKGROUND = 0x90000000;
 	private static final int PADDING = 4;
-
-	/** Where the box sits, in GUI pixels from the top left. Task 15 makes this draggable. */
-	public static int x = 4;
-	public static int y = 4;
 
 	private TimerHud() {
 	}
@@ -32,27 +29,52 @@ public final class TimerHud {
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics) {
-		if (!FlaskTimer.isActive() || !Hypixel.isInSkyBlock()) {
+		if (!Settings.hudVisible || !FlaskTimer.isActive() || !Hypixel.isInSkyBlock()) {
 			return;
 		}
+		// The move screen draws its own copy of the box.
+		if (Minecraft.getInstance().gui.screen() instanceof MoveHudScreen) {
+			return;
+		}
+		long remaining = FlaskTimer.remainingMs();
+		drawBox(graphics, Durations.format(remaining), FlaskTimer.isPaused(), remaining < Settings.warningMinutes * 60_000L);
+	}
+
+	/** Width of the box for this time text. */
+	public static int width(String time, boolean paused) {
+		Font font = Minecraft.getInstance().font;
+		return font.width("Fiesta Flask ") + font.width(time) + (paused ? font.width(" (paused)") : 0) + PADDING * 2;
+	}
+
+	public static int height() {
+		return Minecraft.getInstance().font.lineHeight + PADDING * 2 - 1;
+	}
+
+	/** Where the box goes, kept fully on screen even if the window got smaller. */
+	public static int clampX(GuiGraphicsExtractor graphics, int boxWidth) {
+		return Math.max(0, Math.min(Settings.hudX, graphics.guiWidth() - boxWidth));
+	}
+
+	public static int clampY(GuiGraphicsExtractor graphics) {
+		return Math.max(0, Math.min(Settings.hudY, graphics.guiHeight() - height()));
+	}
+
+	public static void drawBox(GuiGraphicsExtractor graphics, String time, boolean paused, boolean low) {
 		Font font = Minecraft.getInstance().font;
 		String label = "Fiesta Flask ";
-		String time = Durations.format(FlaskTimer.remainingMs());
-		String suffix = FlaskTimer.isPaused() ? " (paused)" : "";
-		int timeColour = FlaskTimer.isPaused() ? GREY : (FlaskTimer.remainingMs() < 5 * 60_000L ? RED : WHITE);
-
-		int width = font.width(label) + font.width(time) + font.width(suffix) + PADDING * 2;
-		int height = font.lineHeight + PADDING * 2 - 1;
-		graphics.fill(x, y, x + width, y + height, BACKGROUND);
+		int width = width(time, paused);
+		int x = clampX(graphics, width);
+		int y = clampY(graphics);
+		graphics.fill(x, y, x + width, y + height(), BACKGROUND);
 
 		int textX = x + PADDING;
 		int textY = y + PADDING;
-		graphics.text(font, label, textX, textY, GOLD, true);
+		graphics.text(font, label, textX, textY, Settings.labelColourArgb(), true);
 		textX += font.width(label);
-		graphics.text(font, time, textX, textY, timeColour, true);
+		graphics.text(font, time, textX, textY, paused ? GREY : (low ? RED : WHITE), true);
 		textX += font.width(time);
-		if (!suffix.isEmpty()) {
-			graphics.text(font, suffix, textX, textY, GREY, true);
+		if (paused) {
+			graphics.text(font, " (paused)", textX, textY, GREY, true);
 		}
 	}
 }

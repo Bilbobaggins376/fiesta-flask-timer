@@ -31,6 +31,12 @@ public class FiestaFlaskTimerClient implements ClientModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	private static int ticks = 0;
+	/** A screen to open on the next tick (commands can't open one directly while chat is closing). */
+	private static net.minecraft.client.gui.screens.Screen pendingScreen = null;
+
+	public static void openNextTick(net.minecraft.client.gui.screens.Screen screen) {
+		pendingScreen = screen;
+	}
 
 	@Override
 	public void onInitializeClient() {
@@ -55,6 +61,10 @@ public class FiestaFlaskTimerClient implements ClientModInitializer {
 		});
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			if (pendingScreen != null) {
+				client.gui.setScreen(pendingScreen);
+				pendingScreen = null;
+			}
 			FlaskTimer.tick();
 			if (++ticks % 10 == 0) {
 				readEffectsMenu(SignalRecorder.openScreen());

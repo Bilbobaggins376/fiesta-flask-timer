@@ -16,6 +16,9 @@
 	"entrypoints": {
 		"client": [
 			"io.github.timmuscloud.fiestaflasktimer.FiestaFlaskTimerClient"
+		],
+		"modmenu": [
+			"io.github.timmuscloud.fiestaflasktimer.compat.ModMenuIntegration"
 		]
 	},
 	"depends": {
@@ -26,5 +29,8 @@
 	},
 	"mixins": [
 		"fiestaflasktimer.mixins.json"
-	]
+	],
+	"suggests": {
+		"modmenu": "*"
+	}
 }
