@@ -38,8 +38,8 @@ public class MoveHudScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 		graphics.centeredText(this.font, Component.literal("Drag the timer box where you want it"), this.width / 2, this.height / 2 - 10, 0xFFFFFFFF);
 		graphics.centeredText(this.font, Component.literal("Press Done or Esc when you're finished"), this.width / 2, this.height / 2 + 4, 0xFFAAAAAA);
 		String time = previewTime();
@@ -59,7 +59,7 @@ public class MoveHudScreen extends Screen {
 		int w = TimerHud.width(previewTime(), false);
 		int x = Math.max(0, Math.min(Settings.hudX, this.width - w));
 		int y = Math.max(0, Math.min(Settings.hudY, this.height - TimerHud.height()));
-		if (event.isLeftMouse() && event.x() >= x && event.x() <= x + w && event.y() >= y && event.y() <= y + TimerHud.height()) {
+		if (event.button() == 0 && event.x() >= x && event.x() <= x + w && event.y() >= y && event.y() <= y + TimerHud.height()) {
 			dragging = true;
 			grabX = event.x() - x;
 			grabY = event.y() - y;

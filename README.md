@@ -4,7 +4,7 @@ A small Fabric mod for **Hypixel SkyBlock** that shows a countdown for the **Fie
 
 > Status: test version. Timer, pause, warning, end pop-up and settings all work.
 
-- Minecraft **26.4** with Fabric
+- Minecraft **26.2** with Fabric
 - Client side only: it never sends anything to the server and never clicks, types or drinks for you
 - Shows only what you could already see in game (the effect timer in `/effects`), which is what Hypixel's [Allowed Modifications](https://support.hypixel.net/hc/en-us/articles/6472550754962/) rules permit for HUD mods. As with any mod, use it at your own risk.
 
@@ -17,16 +17,16 @@ You need three things: Fabric Loader, Fabric API, and this mod. You **don't** ne
 1. Close Minecraft.
 2. Go to <https://fabricmc.net/use/installer/> and download the installer. On Windows, pick the **.exe** version.
 3. Run it. On the **Client** tab, set:
-   - **Minecraft Version:** 26.4
+   - **Minecraft Version:** 26.2
    - **Loader Version:** 0.20.1 (or newer)
    - leave **Create profile** ticked
 4. Click **Install**.
-5. Open the Minecraft Launcher. A new profile called **fabric-loader-26.4** is now there. Start it once, then close the game. This creates the `mods` folder.
+5. Open the Minecraft Launcher. A new profile called **fabric-loader-26.2** is now there. Start it once, then close the game. This creates the `mods` folder.
 
 ### 2. Add Fabric API
 
 1. Go to <https://modrinth.com/mod/fabric-api/versions>.
-2. Download the newest version that says **26.4** (a file named like `fabric-api-0.169.3+26.4.jar`).
+2. Download the newest version that says **26.2** (a file named like `fabric-api-0.169.3+26.2.jar`).
 3. Put it in your `mods` folder (see below).
 
 ### 3. Add Fiesta Flask Timer
@@ -41,11 +41,11 @@ You need three things: Fabric Loader, Fabric API, and this mod. You **don't** ne
 - **macOS:** in Finder press `Cmd + Shift + G` and go to `~/Library/Application Support/minecraft/mods`.
 - **Linux:** `~/.minecraft/mods`
 
-If you use Prism Launcher, Modrinth App or CurseForge instead: make a Fabric **26.4** instance, then drop both jars into that instance's mods folder (right-click the instance and choose its folder).
+If you use Prism Launcher, Modrinth App or CurseForge instead: make a Fabric **26.2** instance, then drop both jars into that instance's mods folder (right-click the instance and choose its folder).
 
 ### 4. Play
 
-Start the **fabric-loader-26.4** profile and join `mc.hypixel.net`.
+Start the **fabric-loader-26.2** profile and join `mc.hypixel.net`.
 
 **Checking it loaded:** on the title screen, if you have Mod Menu installed, click **Mods** and look for Fiesta Flask Timer. Without Mod Menu, open `.minecraft/logs/latest.log` and search for `Fiesta Flask Timer loaded`.
 
@@ -56,8 +56,8 @@ Delete the old `fiesta-flask-timer-....jar` from your mods folder and put in the
 ### Something's wrong?
 
 - **Game crashes on start saying Fabric API is missing:** step 2 was skipped, or the Fabric API file is for another Minecraft version.
-- **The mod doesn't show up:** make sure you started the **fabric-loader-26.4** profile, not the normal one, and that both jars are in `mods` (not inside a subfolder).
-- **"Incompatible mods" screen:** you're on a different Minecraft version. This mod is for 26.4.
+- **The mod doesn't show up:** make sure you started the **fabric-loader-26.2** profile, not the normal one, and that both jars are in `mods` (not inside a subfolder).
+- **"Incompatible mods" screen:** you're on a different Minecraft version. This mod is for 26.2.
 
 ## How the timer works
 

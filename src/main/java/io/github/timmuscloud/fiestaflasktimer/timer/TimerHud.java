@@ -25,7 +25,7 @@ public final class TimerHud {
 	public static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD,
 				Identifier.fromNamespaceAndPath(FiestaFlaskTimerClient.MOD_ID, "timer"),
-				TimerHud::draw);
+				(graphics, deltaTracker) -> draw(graphics));
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics) {

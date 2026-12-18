@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -36,7 +35,7 @@ public final class Alerts {
 	public static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.TITLE_AND_SUBTITLE,
 				Identifier.fromNamespaceAndPath(FiestaFlaskTimerClient.MOD_ID, "alert"),
-				Alerts::draw);
+				(graphics, deltaTracker) -> draw(graphics));
 	}
 
 	/** The flask has run out. */
@@ -45,9 +44,9 @@ public final class Alerts {
 		chat("Your Fiesta Flask has run out.", ChatFormatting.RED);
 		if (Settings.soundEnabled) {
 			Minecraft client = Minecraft.getInstance();
-			client.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP), 1.0f, 1.0f));
-			client.getSoundManager().playDelayed(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5f, 1.0f), 8);
-			client.getSoundManager().playDelayed(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5f, 1.0f), 16);
+			client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0f, 1.0f));
+			client.getSoundManager().playDelayed(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5f), 8);
+			client.getSoundManager().playDelayed(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5f), 16);
 		}
 	}
 
@@ -57,7 +56,7 @@ public final class Alerts {
 		show("Fiesta Flask: " + left, "", 0xFFFFAA00, WARNING_SHOW_MS);
 		chat("Your Fiesta Flask has " + left + ".", ChatFormatting.YELLOW);
 		if (Settings.soundEnabled) {
-			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.0f, 1.0f));
+			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.0f));
 		}
 	}
 
