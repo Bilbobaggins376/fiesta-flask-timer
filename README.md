@@ -4,7 +4,7 @@ A small Fabric mod for **Hypixel SkyBlock** that shows a countdown for the **Fie
 
 > Status: test version. Timer, pause, warning, end pop-up and settings all work.
 
-- Minecraft **26.4** with Fabric
+- Minecraft **26.4** with Fabric (a separate **26.2** build lives on the [`mc26.2` branch](https://github.com/Bilbobaggins376/fiesta-flask-timer/tree/mc26.2); pick the jar ending in `+mc26.2` or `+mc26.4` to match your game)
 - Client side only: it never sends anything to the server and never clicks, types or drinks for you
 - Shows only what you could already see in game (the effect timer in `/effects`), which is what Hypixel's [Allowed Modifications](https://support.hypixel.net/hc/en-us/articles/6472550754962/) rules permit for HUD mods. As with any mod, use it at your own risk.
 
