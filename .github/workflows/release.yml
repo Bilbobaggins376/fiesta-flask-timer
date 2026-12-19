@@ -1,5 +1,7 @@
 # When you publish a release on GitHub, this builds the mod and attaches the .jar to it.
 # Steps: Releases > Draft a new release > choose a tag like v0.6.0 > Publish release.
+# For the Minecraft 26.2 build, put "mc26.2" in the tag name (for example v0.6.0-mc26.2).
+# It then builds the mc26.2 branch, whatever target branch the release was made from.
 
 name: release
 on:
@@ -15,6 +17,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ contains(github.event.release.tag_name, 'mc26.2') && 'mc26.2' || github.ref }}
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
       - name: setup jdk
